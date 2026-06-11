@@ -33,11 +33,21 @@ type RequiredEventStringField =
   | "organizer"
 
 const slugify = (value: string): string =>
-  value
-    .trim()
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
+  (() => {
+    const cleanedSlug = value
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+
+    if (cleanedSlug.length > 0) {
+      return cleanedSlug
+    }
+
+    return `untitled-${Date.now().toString(36)}-${Math.random()
+      .toString(36)
+      .slice(2, 8)}`
+  })()
 
 const normalizeTime = (value: string): string => {
   const trimmed = value.trim()
